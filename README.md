@@ -55,7 +55,7 @@ Rules were fixed in advance ([charter](docs/CHARTER.md)). Models were developed 
 | People must not know the forecast | Not testable here. |
 
 ## Live test
-LEDGERCOUNT forecasts for 2026-2031 are in a tamper-evident [ledger](ledger/forecasts.jsonl), issued before their outcomes were published
+2,118 forecasts for 2026-2031 are in a tamper-evident [ledger](ledger/forecasts.jsonl), issued before their outcomes were published
 (sets [003](experiments/003-live-forecasts.md) and [004](experiments/004-one-equation.md)). The first resolve in spring 2027.
 
 These are probabilities from public data for research. They are not advice, and a high number is not a prediction that something will happen.
