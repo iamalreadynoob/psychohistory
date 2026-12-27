@@ -1,0 +1,8 @@
+coup          world 0.20 region 0.30 | 90% range covers 86% of years (without Mule 86%) | misses 2021: 6 vs 2 [0,5]
+onset         world 0.00 region 0.00 | 90% range covers 100% of years (without Mule 100%) | misses 
+breakdown     world 0.30 region 0.00 | 90% range covers 100% of years (without Mule 100%) | misses 
+war           world 0.30 region 0.00 | 90% range covers 100% of years (without Mule 86%) | misses 
+violence      world 0.20 region 0.00 | 90% range covers 100% of years (without Mule 86%) | misses 
+displacement  world 0.50 region 0.50 | 90% range covers 100% of years (without Mule 14%) | misses 
+economy       world 0.80 region 0.65 | 90% range covers 86% of years (without Mule 43%) | misses 2020: 76 vs 5 [0,14]
+all: with 95.9%  without 73.5%  n=49

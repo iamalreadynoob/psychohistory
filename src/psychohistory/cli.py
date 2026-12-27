@@ -12,7 +12,22 @@ def main():
     for cmd, text in (("fetch", "download and pin datasets"), ("check", "parse datasets and report coverage")):
         sub.add_parser(cmd, help=text).add_argument("names", nargs="*", metavar="dataset")
     sub.add_parser("ledger", help="verify the forecast chain and score it")
+    sub.add_parser("train", help="fit the unified model on everything known today")
+    q = sub.add_parser("ask", help="probability of an event, e.g. psy ask coup Niger --within 5")
+    q.add_argument("event", choices=["coup", "onset", "breakdown", "war", "violence", "displacement", "economy"])
+    q.add_argument("place", help="a country, a region, or world")
+    q.add_argument("--within", type=float, default=1, metavar="YEARS")
+    q.add_argument("--at-least", type=float, metavar="SIZE", help="deaths, people displaced, or %% fall in GDP per person")
+    q.add_argument("--countries", type=int, metavar="K", help="for groups: chance of at least K countries")
     a = ap.parse_args()
+    if a.cmd in ("train", "ask"):
+        from . import ask
+
+        try:
+            ask.train() if a.cmd == "train" else ask.report(a.place, a.event, int(a.within) if a.within == int(a.within) else a.within, a.at_least, a.countries)
+        except ValueError as e:
+            ap.error(str(e))
+        return
     if a.cmd == "ledger":
         print(json.dumps(ledger.score(), indent=2))
         return

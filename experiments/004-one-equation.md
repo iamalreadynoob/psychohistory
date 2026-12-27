@@ -71,3 +71,44 @@ claim 3 is expected to hold for the pooled bands but not for every event.
 
 ---
 
+# RESULTS (holdout opened once, 2026-12-27, frozen commit 0ef8fd5)
+
+Tables: `docs/results/004-*.txt`. Red-team scripts: `redteam-004/`. The verdicts below include the red team's corrections.
+
+| Claim | Verdict | Evidence, outcomes 2019-2025 |
+|---|---|---|
+| 1. Beats climatology and country rates | **Holds** | relative skill 36.9 [32.1, 40.5]; +15.9 over country rates |
+| 2. Not worse than 80 specialists by 2+ points | **Holds as registered, but weak** | +1.0 [-0.2, 2.0] by country, [-0.4, 1.7] by year. With origins from 2018 only: +0.1 [-1.3, 1.3] and [-2.9, 1.3], which breaks the margin by year |
+| 3. Probabilities are usable | **Partly** | Bands are close but too low in the middle (said 14%, happened 19%; said 42%, happened 51%). Slope contains 1 for 4 of 7 events; fails for economy, onset, war |
+| 4. Mule | **Holds, with a caveat** | 90% ranges cover 96% of event-years, 73% without. Nearly all the gain is displacement and economy, and for displacement it covers a forecast that was too low every year |
+| 5a. Population exponents | **Hold, as conditional effects** | see below |
+| 5b. Asimov's rule in people | **Withdrawn** | see below |
+
+## What the equation is worth
+The equation alone was slightly *worse* than the specialists (-1.4 [-2.9, -0.3]); the trees carry the forecast. A neural version did
+not help. The equation's value is that it can be read, and that it answers any window and size on one scale.
+
+## Where the skill comes from
+Shuffling outcomes within each country on 2019-2025 leaves almost all the skill. So the model mostly knows **which** countries are at risk,
+and hardly **when**. Economic collapse has almost no skill (2.0).
+
+## Population
+Development fit, risk multiplied by Pop^p, given everything else in the model (90% interval over resampled countries):
+violence 0.49 [0.40, 0.64], war 0.35 [0.27, 0.52], onset 0.30 [0.21, 0.50], displacement 0.25 [0.19, 0.43], breakdown 0.15 [-0.05, 0.39],
+coup -0.06 [-0.14, 0.03], economy -0.06 [-0.15, 0.04]. Dropping China and India changes little. Without the past-event variables, which already
+carry population, the exponents are larger: violence 0.81, war 0.63, displacement 0.52. All are below 1. Sizes are absolute counts, so part of
+this is arithmetic: a bigger country reaches 25 deaths more easily.
+
+**Withdrawn:** I measured relative error falling as Pop^-0.1 and compared it with 0.5. The red team simulated fully independent countries and
+got about 0.1 too, because a few giants dominate any group. The test cannot tell the two apart. Counting countries equally does show
+dependence: independence gives 0.50, observed is about 0.35 on development data and 0.17-0.22 on 2019-2025, although forecast bias explains part of it.
+
+## Other flaws found
+- 40% of holdout forecasts have windows that start before 2018 and so overlap development outcomes.
+- Half of the one-year breakdowns were already under way in t. Without them that skill falls from 23.8 to 14.7.
+- 6-25% of displacement events exist only because UNHCR began reporting IDPs there.
+- I briefly removed a model setting after the holdout, believing a library warning that it had no effect. It did. The red team caught it, the
+  tested version is restored, and `tests/test_frozen.py` now guards it.
+
+## Live
+`e004_issue.py` puts every eligible country for 2027 in the ledger, with the specialists as baseline and one world range per event to test the Mule.

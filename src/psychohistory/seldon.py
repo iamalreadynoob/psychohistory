@@ -123,3 +123,45 @@ class Equation:
 
     def predict(self, rows, event, horizons=HORIZONS, sizes=None):
         return -np.expm1(-np.exp(np.clip(self.hazard(rows, event, horizons, sizes or SIZES[event]), -15, 4)))
+
+
+def stack(rows, mags=None, cells=None, weight=None, half_life=15):
+    """One long table: features, momentum, event identity, ln h and ln size, with cell weights if outcomes are given."""
+    X = rows[[*FEATURES, "log_pop"]].to_numpy(np.float32)
+    t = rows["time"].to_numpy(float)
+    w = 0.5 ** ((t.max() - t) / half_life) * (1 if weight is None else weight)
+    parts, ys, ws = [], [], []
+    for e, h, n in cells or [(ev, yr, sz) for ev in EVENTS for yr in HORIZONS for sz in SIZES[ev]]:
+        ok = np.ones(len(rows), bool)
+        if mags is not None:
+            y = hit(mags[e, h], n)
+            ok = ~np.isnan(y)
+            ys.append(y[ok])
+            ws.append(cell_weights(y, w)[ok])
+        parts.append(np.column_stack([X[ok], rows[OWN[e]].to_numpy(np.float32)[ok], np.full((ok.sum(), 3), [EVENTS.index(e), np.log(h), logsize(e, n)], np.float32)]))
+    X = np.concatenate(parts)
+    return (X, np.concatenate(ys), np.concatenate(ws)) if mags is not None else X
+
+
+class Trees:
+    """One boosted-tree model for all events: risk can only rise with the window and fall with the size.
+
+    LightGBM warns that `categorical_feature` in the parameters is ignored. It is not: removing it changes the forecasts.
+    tests/test_frozen.py holds this code to the forecasts that were tested.
+    """
+
+    def __init__(self, seed=0):
+        self.seed = seed
+
+    def fit(self, rows, mags, weight=None):
+        import lightgbm as lgb
+
+        X, y, w = stack(rows, mags, weight=weight)
+        F = X.shape[1]
+        par = {"objective": "binary", "learning_rate": 0.06, "num_leaves": 24, "min_data_in_leaf": 400, "lambda_l2": 5, "feature_fraction": 0.5, "bagging_fraction": 0.4, "bagging_freq": 1,
+               "monotone_constraints": [0] * (F - 2) + [1, -1], "categorical_feature": [F - 3], "num_threads": 1, "verbose": -1, "max_bin": 63, "seed": self.seed}
+        self.m = lgb.train(par, lgb.Dataset(X, y, weight=w * len(y) / w.sum()), 250)
+        return self
+
+    def predict(self, rows, event, h, n):
+        return self.m.predict(stack(rows, cells=[(event, h, n)]), num_threads=1)

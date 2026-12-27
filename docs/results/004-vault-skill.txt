@@ -1,0 +1,46 @@
+== ALL 92454 forecasts 80 cells
+                              skill          unit          time
+eq_k5_r0.01 climatology  34.487774  (29.6, 38.1)  (32.8, 35.8)
+specialist  climatology  35.877402  (31.5, 39.5)  (34.9, 37.0)
+trees       climatology  36.503678  (31.7, 40.2)  (33.1, 38.5)
+unit_rate   climatology  20.932353  (16.7, 24.3)  (20.1, 21.6)
+seldon      climatology  36.860527  (32.1, 40.5)  (35.3, 38.5)
+            specialist    0.983125   (-0.2, 2.0)   (-0.4, 1.7)
+eq_k5_r0.01 specialist   -1.389628  (-2.9, -0.3)  (-2.9, -0.8)
+seldon      unit_rate    15.928173  (13.2, 18.6)  (14.8, 17.2)
+== UNSEEN events 53976 forecasts 45 cells
+                              skill          unit          time
+eq_k5_r0.01 climatology  30.257841  (25.2, 34.3)  (27.7, 31.6)
+specialist  climatology  31.176944  (26.3, 35.1)  (30.2, 32.0)
+trees       climatology  31.983868  (26.5, 35.6)  (26.1, 34.3)
+unit_rate   climatology  19.469007  (15.3, 23.0)  (18.6, 20.1)
+seldon      climatology  32.314478  (27.3, 36.1)  (29.9, 34.0)
+            specialist    1.137534   (-0.2, 2.8)   (-1.4, 2.5)
+eq_k5_r0.01 specialist   -0.919102   (-2.5, 0.7)   (-3.2, 0.1)
+seldon      unit_rate    12.845471   (9.5, 15.5)  (11.0, 14.0)
+== SPENT events 38478 forecasts 35 cells
+                              skill          unit          time
+eq_k5_r0.01 climatology  39.926258  (34.0, 44.4)  (38.1, 41.6)
+specialist  climatology  41.920848  (36.7, 46.6)  (40.3, 44.0)
+trees       climatology  42.314862  (36.8, 47.0)  (39.9, 45.3)
+unit_rate   climatology  22.813799  (17.9, 27.0)  (21.8, 23.8)
+seldon      climatology  42.705447  (37.2, 47.4)  (40.6, 45.1)
+            specialist    0.784599   (-1.2, 2.5)   (-0.2, 1.8)
+eq_k5_r0.01 specialist   -1.994589  (-4.6, -0.1)  (-3.2, -1.0)
+seldon      unit_rate    19.891648  (15.9, 23.7)  (18.1, 21.9)
+              eq_k5_r0.01  specialist  trees  unit_rate  seldon
+event                                                          
+breakdown            22.2        21.8   21.4        4.4    23.8
+coup                 11.1        13.9   10.3        9.4    11.9
+displacement         30.3        30.5   34.7       18.8    33.6
+economy               1.9         1.1   -0.3        2.0     2.0
+onset                23.2        21.6   21.6        7.4    24.3
+violence             58.5        62.0   61.6       37.6    61.3
+war                  55.7        59.0   60.7       34.6    59.7
+    eq_k5_r0.01  specialist  trees  unit_rate  seldon
+h                                                    
+1          29.8        34.2   35.1       20.0    33.9
+2          32.6        35.2   36.3       21.6    36.0
+3          34.4        35.9   36.2       22.9    36.8
+5          37.4        37.8   38.1       22.5    39.1
+10         38.2        36.2   36.7       17.7    38.5

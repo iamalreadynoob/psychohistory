@@ -54,44 +54,11 @@ def equation(**kw):
     return run
 
 
-def stack(rows, now, mags=None):
-    """One long table: features + event identity + ln h + ln size + aligned momentum."""
-    from psychohistory.seldon import cell_weights, logsize
-
-    X = rows[[*E.FEATURES, "log_pop"]].to_numpy(np.float32)
-    t = rows["time"].to_numpy(float)
-    w = 0.5 ** ((t.max() - t) / 15)
-    parts, ys, ws, keys = [], [], [], []
-    for i, e in enumerate(E.EVENTS):
-        own = rows[E.OWN[e]].to_numpy(np.float32)
-        for h in E.HORIZONS:
-            for n in E.SIZES[e]:
-                if mags is not None:
-                    y = E.hit(mags[e, h], n)
-                    ok = ~np.isnan(y)
-                    ys.append(y[ok])
-                    ws.append(cell_weights(y, w)[ok])
-                else:
-                    ok = np.ones(len(rows), bool)
-                k = ok.sum()
-                parts.append(np.column_stack([X[ok], own[ok], np.full((k, 3), [i, np.log(h), logsize(e, n)], np.float32)]))
-                keys.append((e, h, n))
-    return np.concatenate(parts), (np.concatenate(ys), np.concatenate(ws)) if mags is not None else None, keys
-
-
 def trees(rows, mags, now):
-    import lightgbm as lgb
+    from psychohistory.seldon import Trees
 
-    X, (y, w), _ = stack(rows, now, mags)
-    F = X.shape[1]
-    m = lgb.train(
-        {"objective": "binary", "learning_rate": 0.06, "num_leaves": 24, "min_data_in_leaf": 400, "lambda_l2": 5, "feature_fraction": 0.5, "bagging_fraction": 0.4, "bagging_freq": 1,
-         "monotone_constraints": [0] * (F - 2) + [1, -1], "categorical_feature": [F - 3], "num_threads": 1, "verbose": -1, "max_bin": 63, "seed": 0},
-        lgb.Dataset(X, y, weight=w * len(y) / w.sum(), free_raw_data=True), 250)
-    Xn, _, keys = stack(now, None)
-    p = m.predict(Xn, num_threads=1).reshape(len(keys), len(now))
-    # Weighting cells by entropy leaves within-cell odds intact, so the raw probability is used as is.
-    return dict(zip(keys, p, strict=True))
+    m = Trees().fit(rows, mags)
+    return {(e, h, n): m.predict(now, e, h, n) for e in E.EVENTS for h in E.HORIZONS for n in E.SIZES[e]}
 
 
 MODELS = {

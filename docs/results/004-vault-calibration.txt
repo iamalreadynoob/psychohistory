@@ -1,0 +1,19 @@
+                  n  countries  forecast  happened
+seldon                                            
+[0.0, 0.01)   34017        170       0.4       0.3
+[0.01, 0.02)  12086        174       1.4       1.9
+[0.02, 0.05)  15722        174       3.3       5.1
+[0.05, 0.1)    9916        173       7.1      11.3
+[0.1, 0.2)     7299        173      14.1      19.2
+[0.2, 0.35)    4014        161      26.5      33.7
+[0.35, 0.5)    2031        118      41.9      51.1
+[0.5, 0.75)    2539        102      61.8      70.5
+[0.75, 0.9)    1539         69      82.9      88.2
+[0.9, 1.0)     3291         52      97.6      97.0
+breakdown     slope 0.80 [0.65, 1.05]  mean forecast 0.081  happened 0.120
+coup          slope 1.13 [0.90, 1.39]  mean forecast 0.041  happened 0.046
+displacement  slope 1.02 [0.88, 1.19]  mean forecast 0.114  happened 0.151
+economy       slope 0.68 [0.58, 0.78]  mean forecast 0.064  happened 0.106
+onset         slope 1.46 [1.22, 1.87]  mean forecast 0.061  happened 0.050
+violence      slope 1.08 [0.95, 1.20]  mean forecast 0.171  happened 0.181
+war           slope 1.17 [1.06, 1.32]  mean forecast 0.140  happened 0.146
