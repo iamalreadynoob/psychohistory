@@ -1,0 +1,19 @@
+coup      h= 1 max-of-two p=0.0003 two-way p=0.0015 two-way+serial p=0.0040 | null rejection at nominal 2.5%: 0.000  years=48
+coup      h= 2 max-of-two p=0.0000 two-way p=0.0004 two-way+serial p=0.0022 | null rejection at nominal 2.5%: 0.020  years=47
+coup      h= 5 max-of-two p=0.0000 two-way p=0.0003 two-way+serial p=0.0107 | null rejection at nominal 2.5%: 0.087  years=44
+coup      h=10 max-of-two p=0.0000 two-way p=0.0000 two-way+serial p=0.0023 | null rejection at nominal 2.5%: 0.023  years=39
+onset     h= 1 max-of-two p=0.0090 two-way p=0.0125 two-way+serial p=0.0108 | null rejection at nominal 2.5%: 0.000  years=48
+onset     h= 2 max-of-two p=0.0005 two-way p=0.0017 two-way+serial p=0.0037 | null rejection at nominal 2.5%: 0.003  years=47
+onset     h= 5 max-of-two p=0.0000 two-way p=0.0001 two-way+serial p=0.0002 | null rejection at nominal 2.5%: 0.003  years=44
+onset     h=10 max-of-two p=0.0000 two-way p=0.0000 two-way+serial p=0.0000 | null rejection at nominal 2.5%: 0.013  years=39
+breakdown h= 1 max-of-two p=0.0000 two-way p=0.0000 two-way+serial p=0.0000 | null rejection at nominal 2.5%: 0.000  years=48
+breakdown h= 2 max-of-two p=0.0000 two-way p=0.0000 two-way+serial p=0.0000 | null rejection at nominal 2.5%: 0.000  years=47
+breakdown h= 5 max-of-two p=0.0010 two-way p=0.0016 two-way+serial p=0.0020 | null rejection at nominal 2.5%: 0.020  years=44
+breakdown h=10 max-of-two p=0.0084 two-way p=0.0136 two-way+serial p=0.0254 | null rejection at nominal 2.5%: 0.017  years=39
+deaths    h= 1 max-of-two p=0.0120 two-way p=0.0210 two-way+serial p=0.0288 | null rejection at nominal 2.5%: 0.010  years=18
+deaths    h= 2 max-of-two p=0.0001 two-way p=0.0024 two-way+serial p=0.0033 | null rejection at nominal 2.5%: 0.020  years=17
+deaths    h= 5 max-of-two p=0.0000 two-way p=0.0000 two-way+serial p=0.0000 | null rejection at nominal 2.5%: 0.003  years=14
+deaths    h=10 max-of-two p=0.0000 two-way p=0.0007 two-way+serial p=0.0007 | null rejection at nominal 2.5%: 0.020  years=9
+Holm registered {'coup1': 0.002, 'coup2': 0.001, 'coup5': 0.001, 'coup10': 0.001, 'onset1': 0.025, 'onset2': 0.003, 'onset5': 0.001, 'onset10': 0.001, 'breakdown1': 0.001, 'breakdown2': 0.001, 'breakdown5': 0.004, 'breakdown10': 0.025, 'deaths1': 0.025, 'deaths2': 0.001, 'deaths5': 0.001, 'deaths10': 0.001}
+Holm two-way {'coup1': 0.011, 'coup2': 0.003, 'coup5': 0.003, 'coup10': 0.001, 'onset1': 0.038, 'onset2': 0.011, 'onset5': 0.001, 'onset10': 0.0, 'breakdown1': 0.0, 'breakdown2': 0.0, 'breakdown5': 0.011, 'breakdown10': 0.038, 'deaths1': 0.038, 'deaths2': 0.011, 'deaths5': 0.001, 'deaths10': 0.006}
+Holm two-way+serial {'coup1': 0.023, 'coup2': 0.02, 'coup5': 0.043, 'coup10': 0.02, 'onset1': 0.043, 'onset2': 0.023, 'onset5': 0.002, 'onset10': 0.0, 'breakdown1': 0.0, 'breakdown2': 0.0, 'breakdown5': 0.02, 'breakdown10': 0.051, 'deaths1': 0.051, 'deaths2': 0.023, 'deaths5': 0.001, 'deaths10': 0.008}

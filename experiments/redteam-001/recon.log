@@ -1,0 +1,7 @@
+coup 1 mismatches 0 of 7727 | audit flags {} | max time+h 2018
+coup 5 mismatches 0 of 7031 | audit flags {} | max time+h 2018
+onset 1 mismatches 0 of 6224 | audit flags {'conflict_now': 'constant'} | max time+h 2018
+onset 5 mismatches 0 of 5678 | audit flags {'conflict_now': 'constant'} | max time+h 2018
+breakdown 1 mismatches 0 of 3114 | audit flags {} | max time+h 2018
+breakdown 5 mismatches 0 of 2741 | audit flags {} | max time+h 2018
+reproduces logit_hs: 0.0

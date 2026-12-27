@@ -1,0 +1,44 @@
+
+## deaths h=1
+  lagged forest vs forest  -10.2  unit[-14.0,-6.6] year[-14.0,-6.4]
+  lagged forest vs lagged own   16.6  unit[10.5,21.9] year[12.9,19.9]
+  lagged forest vs unlagged own   -0.9  unit[-8.0,5.2] year[-5.3,3.4]
+
+
+## deaths h=5
+  lagged forest vs forest   -4.8  unit[-7.4,-2.4] year[-6.7,-3.1]
+  lagged forest vs lagged own   31.6  unit[22.6,39.0] year[27.9,34.8]
+  lagged forest vs unlagged own   26.6  unit[17.7,34.3] year[22.6,30.5]
+
+
+## coup h=1
+  logit_hs a100 vs best logit_h (a100)    1.0  unit[0.3,1.8] year[0.3,1.7]
+  logit_hs a1000 vs best logit_h (a100)   -0.4  unit[-1.1,0.3] year[-1.2,0.5]
+  classic vs best logit_h           0.7  unit[-0.2,1.5] year[-0.3,1.6]
+  H+classic a100 vs best logit_h    0.5  unit[0.3,0.7] year[0.3,0.7]
+  conflict info lagged 1y: ensemble vs logit_h (both lagged)    1.0  unit[0.4,1.6] year[0.5,1.6] | lagged vs registered ensemble -0.0
+
+
+## coup h=5
+  logit_hs a100 vs best logit_h (a100)    3.5  unit[0.8,6.2] year[1.5,5.5]
+  logit_hs a1000 vs best logit_h (a100)    3.0  unit[1.2,4.6] year[1.8,4.2]
+  classic vs best logit_h           1.1  unit[-1.5,3.6] year[0.1,2.0]
+  H+classic a100 vs best logit_h    1.6  unit[0.3,2.9] year[1.0,2.2]
+  conflict info lagged 1y: ensemble vs logit_h (both lagged)    4.4  unit[2.3,6.4] year[3.1,5.6] | lagged vs registered ensemble -0.3
+
+
+## onset h=1
+  logit_hs a100 vs best logit_h (a100)    0.9  unit[0.3,1.6] year[0.2,1.7]
+  logit_hs a1000 vs best logit_h (a100)   -0.6  unit[-1.2,0.1] year[-1.3,0.1]
+  classic vs best logit_h           0.8  unit[0.1,1.6] year[-0.1,1.8]
+  H+classic a100 vs best logit_h    0.4  unit[0.1,0.6] year[0.1,0.6]
+  conflict info lagged 1y: ensemble vs logit_h (both lagged)    0.9  unit[0.3,1.5] year[0.2,1.6] | lagged vs registered ensemble 0.0
+
+
+## onset h=5
+  logit_hs a100 vs best logit_h (a100)    3.8  unit[1.5,6.2] year[2.6,5.0]
+  logit_hs a1000 vs best logit_h (a100)    2.5  unit[1.1,3.9] year[1.5,3.5]
+  classic vs best logit_h           3.9  unit[1.3,6.5] year[2.6,5.1]
+  H+classic a100 vs best logit_h    2.6  unit[1.2,4.1] year[2.0,3.3]
+  conflict info lagged 1y: ensemble vs logit_h (both lagged)    4.1  unit[2.2,6.0] year[3.0,5.2] | lagged vs registered ensemble 0.0
+

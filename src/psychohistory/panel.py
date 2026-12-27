@@ -8,7 +8,6 @@ import polars as pl
 from . import load
 from .sources import ROOT
 
-PATH = ROOT / "data" / "panel.parquet"
 FIRST, LAST = 1946, 2025  # last complete outcome year
 VDEM = {
     "v2x_polyarchy": "polyarchy", "v2x_corr": "corruption", "v2x_jucon": "judicial", "v2xcl_rol": "rule_of_law",
@@ -20,6 +19,7 @@ STRUCTURE = [*VDEM.values(), "polyarchy_sq", "polyarchy_d5", "polarisation_d5", 
 KINDS = ("coup", "conflict", "breakdown")
 HISTORY = [f"{k}_{s}" for k in KINDS for s in ("hl2", "hl10", "since", "region", "world")] + ["conflict_now", "log_age", "log_dem_years"]
 FEATURES = HISTORY + STRUCTURE
+DEATHS = ["deaths_last", "deaths_mean3", "deaths_mean10"]
 
 
 def _wide(long: pd.DataFrame, value: str, years, units) -> pd.DataFrame:
@@ -84,15 +84,17 @@ def raw_tables():
     return t, years, units, names, region, unmatched
 
 
-def build() -> tuple[pd.DataFrame, dict]:
+def build(vdem_lag: int = 1) -> tuple[pd.DataFrame, dict]:
+    """vdem_lag=1: forecast on 31 December of t. vdem_lag=0: forecast in March of t+1, when V-Dem for t is out."""
+    L = vdem_lag
     t, years, units, names, region, unmatched = raw_tables()
     indep = t["v2svindep"].eq(1)
     regime = t["v2x_regime"]
     dem = regime.ge(2) & regime.notna()
     fall = (dem.shift(1, fill_value=False) & regime.lt(2)).astype(float)
     f = {}
-    # Events known through t; breakdowns come from V-Dem and are known through t-1.
-    for kind, x in (("coup", t["coup"]), ("conflict", t["conflict"]), ("breakdown", fall.shift(1).fillna(0))):
+    # Events known through t; breakdowns come from V-Dem and are known through t-L.
+    for kind, x in (("coup", t["coup"]), ("conflict", t["conflict"]), ("breakdown", fall.shift(L).fillna(0))):
         a = x.to_numpy(float)
         live = indep.to_numpy() | (a > 0)
         f[f"{kind}_hl2"], f[f"{kind}_hl10"], f[f"{kind}_since"] = _decay(a, 2), _decay(a, 10), _since(a)
@@ -109,12 +111,12 @@ def build() -> tuple[pd.DataFrame, dict]:
     f["log_age"] = np.log1p(indep.cumsum().to_numpy())
     run = np.zeros(len(units))
     dem_years = np.zeros(indep.shape)
-    for i, row in enumerate(dem.shift(1, fill_value=False).to_numpy()):
+    for i, row in enumerate(dem.shift(L, fill_value=False).to_numpy()):
         run = np.where(row, run + 1, 0)
         dem_years[i] = np.log1p(run)
     f["log_dem_years"] = dem_years
-    # V-Dem is public through t-1.
-    s = {new: t[old].shift(1) for old, new in VDEM.items()}
+    # V-Dem is public through t-L.
+    s = {new: t[old].shift(L) for old, new in VDEM.items()}
     f |= s
     f["polyarchy_sq"] = (s["polyarchy"] - 0.5) ** 2
     f["polyarchy_d5"], f["polarisation_d5"] = s["polyarchy"] - s["polyarchy"].shift(5), s["polarisation"] - s["polarisation"].shift(5)
@@ -125,10 +127,14 @@ def build() -> tuple[pd.DataFrame, dict]:
     for col, new in WPP.items():
         x = t[col].shift(2)
         f[new] = np.log(x.clip(lower=1e-3)) if new.startswith("log_") else x
+    # Conflict deaths, from 1989 only; earlier values stay missing.
+    dead = t["deaths"]
+    f["deaths_last"] = np.log1p(dead)
+    f["deaths_mean3"], f["deaths_mean10"] = (np.log1p(dead.rolling(k, min_periods=1).mean()) for k in (3, 10))
     # Risk sets and yearly outcomes.
     active = t["conflict"].gt(0)
     f["at_onset"] = ~active & ~active.shift(1, fill_value=False)
-    f["at_breakdown"] = dem.shift(1, fill_value=False)
+    f["at_breakdown"] = dem.shift(L, fill_value=False)
     f["at_coup"] = f["at_deaths"] = indep
     f["y_coup"] = t["coup"].gt(0).astype(float).where(np.repeat((years <= LAST)[:, None], len(units), 1))
     f["y_onset"] = active.astype(float).where(np.repeat((years <= LAST)[:, None], len(units), 1))
@@ -162,8 +168,8 @@ def target(df: pd.DataFrame, name: str, h: int) -> pd.DataFrame:
     return out[out.exists & out[f"at_{name}"].astype(bool)].drop(columns=[c for c in out if c.startswith(("y_", "at_"))]).reset_index(drop=True)
 
 
-def read() -> pd.DataFrame:
-    if not PATH.exists():
-        df, _ = build()
-        df.to_parquet(PATH)
-    return pd.read_parquet(PATH)
+def read(vdem_lag: int = 1) -> pd.DataFrame:
+    path = ROOT / "data" / f"panel_lag{vdem_lag}.parquet"
+    if not path.exists():
+        build(vdem_lag)[0].to_parquet(path)
+    return pd.read_parquet(path)

@@ -8,9 +8,14 @@ if not (RAW / SOURCES["vdem"].file).exists():
     pytest.skip("data not downloaded", allow_module_level=True)
 
 
+@pytest.fixture(scope="module", params=[1, 0], ids=["december", "march"])
+def lag(request):
+    return request.param
+
+
 @pytest.fixture(scope="module")
-def built():
-    return panel.build()
+def built(lag):
+    return panel.build(lag)
 
 
 @pytest.fixture(scope="module")
@@ -46,13 +51,20 @@ def test_known_outcomes(df):
     assert row(panel.target(df, "deaths", 1), "Sweden", 2000).y == 0
 
 
+def test_march_risk_set_has_no_breakdown_under_way(df, lag):
+    if lag == 0:
+        d = panel.target(df, "breakdown", 1)
+        assert d.polyarchy.min() > 0.4
+        assert not ((d.name == "Chile") & (d.time == 1973)).any()
+
+
 def test_windows_past_the_data_are_unresolved(df):
     d = panel.target(df, "coup", 5)
     assert d[d.time + 5 > panel.LAST].y.isna().all()
     assert d[d.time + 5 == panel.LAST].y.notna().all()
 
 
-def test_features_do_not_depend_on_the_future(df, monkeypatch):
+def test_features_do_not_depend_on_the_future(df, lag, monkeypatch):
     """Corrupt every raw value after 1990; features dated 1990 or earlier must not move."""
     real = panel.raw_tables
 
@@ -68,8 +80,8 @@ def test_features_do_not_depend_on_the_future(df, monkeypatch):
         return t, years, *rest
 
     monkeypatch.setattr(panel, "raw_tables", corrupted)
-    other = panel.build()[0]
-    cols = ["unit", "time", *panel.FEATURES]
+    other = panel.build(lag)[0]
+    cols = ["unit", "time", *panel.FEATURES, *panel.DEATHS]
     a, b = (d.loc[d.time <= 1990, cols].reset_index(drop=True) for d in (df, other))
     np.testing.assert_allclose(a.to_numpy(float), b.to_numpy(float))
     late = lambda d: d.loc[d.time > 1992, "coup_hl2"].to_numpy()

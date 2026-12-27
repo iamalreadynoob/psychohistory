@@ -126,3 +126,44 @@ def test_ledger(tmp_path):
     p.write_text("\n".join([json.dumps(e), *lines[1:]]) + "\n")
     with pytest.raises(ledger.LedgerError):
         ledger.read(p)
+
+
+def test_calibration_slope_detects_overconfidence():
+    r = np.random.default_rng(3)
+    x, c = r.normal(-1, 1, 6000), np.repeat(np.arange(100), 60)
+    y = (r.random(6000) < 1 / (1 + np.exp(-x))).astype(int)
+    good = metrics.calibration_slope(1 / (1 + np.exp(-x)), y, c)
+    bad = metrics.calibration_slope(1 / (1 + np.exp(-2 * x)), y, c)
+    assert good["lo"] < 1 < good["hi"]
+    assert bad["hi"] < 1 and abs(bad["slope"] - 0.5) < 0.08
+
+
+def test_holm():
+    np.testing.assert_allclose(metrics.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+
+
+def test_forest_draws_give_calibrated_intervals():
+    from psychohistory.models import ForestDraws
+
+    r = np.random.default_rng(4)
+    X = pd.DataFrame({"a": r.uniform(0, 3, 4000), "b": r.normal(size=4000)})
+    y = X.a.to_numpy() * (1 + r.normal(size=4000))
+    meta = pd.DataFrame({"unit": 0, "time": np.zeros(4000)})
+    d = ForestDraws(["a", "b"]).fit(X[:3000], y[:3000], meta[:3000]).predict(X[3000:], meta[3000:])
+    lo, hi = np.percentile(d, [5, 95], axis=1)
+    assert 0.85 < ((y[3000:] >= lo) & (y[3000:] <= hi)).mean() < 0.95
+
+
+def test_scale_law_matches_brute_force_and_detects_shared_shocks():
+    from psychohistory import scale
+
+    r = np.random.default_rng(5)
+    T, n = 60, 40
+    time = np.repeat(np.arange(T), n)
+    e = r.normal(size=T * n) + 0.5 * np.repeat(r.normal(size=T), n)
+    m2, m11 = scale.pooled(scale.moments(e, time))
+    grid = e.reshape(T, n)
+    sums = [(grid[t, r.choice(n, 7, replace=False)].sum()) ** 2 for t in range(T) for _ in range(2000)]
+    assert np.mean(sums) == pytest.approx(scale.mse(7, m2, m11), rel=0.02)
+    assert m11 == pytest.approx(0.25, abs=0.12)
+    assert abs(scale.pooled(scale.moments(r.normal(size=T * n), time))[1]) < 0.02

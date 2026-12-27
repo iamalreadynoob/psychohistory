@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import httpx
+import numpy as np
 import pandas as pd
 
 from .sources import RAW
@@ -27,6 +28,8 @@ def forecast(run: str, variable: str = "main_dich") -> pd.DataFrame:
             r = c.get(url)
             r.raise_for_status()
             page = r.json()
+            if "data" not in page:
+                raise ValueError(f"{run}: {page.get('msg', page)}")
             rows += page["data"]
             url = page["next_page"]
     if len(rows) != page["row_count"]:
@@ -34,3 +37,12 @@ def forecast(run: str, variable: str = "main_dich") -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.to_parquet(cache)
     return df
+
+
+def expected_deaths(run: str) -> pd.DataFrame:
+    """Predicted monthly state-based deaths. The 001 runs publish log(1 + deaths) under another name."""
+    if run.startswith("fatalities001"):
+        d = forecast(run, "sc_cm_sb_main")
+        return d.assign(deaths=np.expm1(d["sc_cm_sb_main"]).clip(lower=0))
+    d = forecast(run, "main_mean")
+    return d.assign(deaths=d["main_mean"].clip(lower=0))

@@ -1,0 +1,84 @@
+
+## h=2 as registered: n=3019 events=148
+best registered base logit_h | ensemble skill   12.9  unit[9.3,16.9] year[10.5,15.4]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(5.9), 'logit_h': np.float64(7.0), 'logit_hs': np.float64(24.8), 'boost': np.float64(17.6), 'ensemble': np.float64(19.0), 'poly': np.float64(15.6), 'poly+sq': np.float64(15.7), 'poly+d5': np.float64(15.6), 'poly+dem_yrs': np.float64(15.1), 'H+poly': np.float64(17.2), 'H+poly+sq+d5': np.float64(17.7), 'HS_noVdem': np.float64(7.0)}
+  ensemble vs poly             4.1  unit[-1.2,9.6] year[0.0,7.9] | logit_hs vs same   10.9  unit[1.1,20.3] year[5.2,16.1]
+  ensemble vs poly+sq          4.0  unit[-1.2,9.5] year[-0.1,7.8] | logit_hs vs same   10.8  unit[1.1,20.2] year[5.2,16.0]
+  ensemble vs poly+dem_yrs     4.7  unit[-0.4,9.9] year[0.7,8.5] | logit_hs vs same   11.4  unit[1.5,20.7] year[5.8,16.7]
+  ensemble vs H+poly           2.2  unit[-1.7,6.1] year[-0.5,5.1] | logit_hs vs same    9.1  unit[-0.5,18.5] year[4.3,13.7]
+  ensemble vs H+poly+sq+d5     1.6  unit[-2.8,5.9] year[-1.2,4.8] | logit_hs vs same    8.6  unit[-1.3,18.2] year[3.6,13.1]
+  HS_noVdem vs logit_h   -0.1  unit[-3.1,3.1] year[-2.0,2.1]
+under way at t: rows 55 events 49 of 148; mean p there 0.24
+
+## h=2 trained as registered, TEST rows regime_t>=2: n=2964 events=99
+best registered base unit_rate | ensemble skill    8.5  unit[4.5,12.1] year[4.6,12.1]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(2.8), 'logit_h': np.float64(-0.6), 'logit_hs': np.float64(10.5), 'boost': np.float64(10.5), 'ensemble': np.float64(11.0), 'poly': np.float64(11.4), 'poly+sq': np.float64(11.4), 'poly+d5': np.float64(11.2), 'poly+dem_yrs': np.float64(10.8), 'H+poly': np.float64(7.4), 'H+poly+sq+d5': np.float64(7.4), 'HS_noVdem': np.float64(-1.9)}
+  ensemble vs poly            -0.5  unit[-4.9,4.7] year[-4.2,3.6] | logit_hs vs same   -1.0  unit[-13.2,10.0] year[-7.2,5.1]
+  ensemble vs poly+sq         -0.4  unit[-4.9,4.9] year[-4.2,3.7] | logit_hs vs same   -0.9  unit[-13.1,9.9] year[-7.1,5.1]
+  ensemble vs poly+dem_yrs     0.2  unit[-4.1,5.2] year[-3.4,4.3] | logit_hs vs same   -0.3  unit[-12.4,10.5] year[-6.5,5.8]
+  ensemble vs H+poly           3.9  unit[0.4,7.7] year[0.5,7.8] | logit_hs vs same    3.4  unit[-8.0,13.0] year[-2.4,8.7]
+  ensemble vs H+poly+sq+d5     3.9  unit[-0.1,8.0] year[0.3,8.0] | logit_hs vs same    3.4  unit[-7.9,12.9] year[-2.4,8.6]
+  HS_noVdem vs logit_h   -1.3  unit[-4.3,2.1] year[-3.5,1.0]
+events: polyarchy t-1 median 0.54; drop to event year median 0.11; share with drop<0.05: 0.25; <0.10: 0.47
+
+## h=2 excluding small-move (<0.05) events (diagnosis): n=2982 events=111
+best registered base unit_rate | ensemble skill   12.7  unit[7.4,17.7] year[8.4,17.0]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(5.8), 'logit_h': np.float64(4.6), 'logit_hs': np.float64(22.4), 'boost': np.float64(14.2), 'ensemble': np.float64(17.7), 'poly': np.float64(10.9), 'poly+sq': np.float64(11.0), 'poly+d5': np.float64(10.9), 'poly+dem_yrs': np.float64(10.5), 'H+poly': np.float64(11.8), 'H+poly+sq+d5': np.float64(12.1), 'HS_noVdem': np.float64(4.5)}
+  ensemble vs poly             7.6  unit[2.0,13.7] year[3.0,12.2] | logit_hs vs same   12.9  unit[0.6,23.4] year[6.4,18.7]
+  ensemble vs poly+sq          7.5  unit[2.1,13.6] year[2.9,12.2] | logit_hs vs same   12.8  unit[0.6,23.2] year[6.2,18.6]
+  ensemble vs poly+dem_yrs     8.0  unit[2.5,14.0] year[3.5,12.6] | logit_hs vs same   13.3  unit[1.1,23.8] year[6.8,19.1]
+  ensemble vs H+poly           6.7  unit[1.5,12.0] year[3.6,10.2] | logit_hs vs same   12.0  unit[-0.6,22.8] year[6.4,16.9]
+  ensemble vs H+poly+sq+d5     6.4  unit[0.6,12.2] year[3.0,10.1] | logit_hs vs same   11.7  unit[-0.5,22.6] year[5.9,16.7]
+  HS_noVdem vs logit_h   -0.2  unit[-4.1,3.6] year[-2.7,2.5]
+
+## h=2 REFIT on regime_t>=2: n=2964 events=99
+best registered base unit_rate | ensemble skill    6.6  unit[4.1,9.1] year[4.0,9.3]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(2.0), 'logit_h': np.float64(1.8), 'logit_hs': np.float64(11.1), 'boost': np.float64(7.6), 'ensemble': np.float64(8.5), 'poly': np.float64(9.2), 'poly+sq': np.float64(9.4), 'poly+d5': np.float64(9.1), 'poly+dem_yrs': np.float64(8.7), 'H+poly': np.float64(7.8), 'H+poly+sq+d5': np.float64(8.2), 'HS_noVdem': np.float64(1.4)}
+  ensemble vs poly            -0.8  unit[-3.6,2.2] year[-3.1,2.0] | logit_hs vs same    2.1  unit[-5.8,10.3] year[-2.9,7.0]
+  ensemble vs poly+sq         -1.0  unit[-3.8,2.0] year[-3.4,1.7] | logit_hs vs same    1.9  unit[-6.0,10.0] year[-3.2,6.8]
+  ensemble vs poly+dem_yrs    -0.2  unit[-2.9,2.5] year[-2.4,2.4] | logit_hs vs same    2.7  unit[-5.2,10.6] year[-2.2,7.4]
+  ensemble vs H+poly           0.7  unit[-1.9,3.4] year[-1.4,3.0] | logit_hs vs same    3.5  unit[-3.9,10.8] year[-1.0,7.9]
+  ensemble vs H+poly+sq+d5     0.3  unit[-2.4,3.0] year[-1.9,2.6] | logit_hs vs same    3.2  unit[-4.4,10.4] year[-1.4,7.4]
+  HS_noVdem vs logit_h   -0.4  unit[-2.0,1.3] year[-1.5,0.7]
+
+## h=10 as registered: n=2279 events=274
+best registered base unit_rate | ensemble skill   21.0  unit[6.0,34.6] year[15.6,25.3]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(0.9), 'logit_h': np.float64(-11.3), 'logit_hs': np.float64(20.4), 'boost': np.float64(24.8), 'ensemble': np.float64(21.7), 'poly': np.float64(28.9), 'poly+sq': np.float64(28.9), 'poly+d5': np.float64(29.2), 'poly+dem_yrs': np.float64(29.4), 'H+poly': np.float64(14.2), 'H+poly+sq+d5': np.float64(16.5), 'HS_noVdem': np.float64(-9.2)}
+  ensemble vs poly           -10.1  unit[-29.1,7.8] year[-15.7,-5.0] | logit_hs vs same  -12.0  unit[-42.7,12.7] year[-21.8,-2.9]
+  ensemble vs poly+sq        -10.1  unit[-29.2,7.9] year[-15.5,-5.1] | logit_hs vs same  -12.0  unit[-42.2,12.6] year[-21.6,-3.2]
+  ensemble vs poly+dem_yrs   -10.8  unit[-30.3,7.8] year[-16.6,-5.5] | logit_hs vs same  -12.7  unit[-43.3,12.0] year[-22.8,-3.4]
+  ensemble vs H+poly           8.7  unit[-2.6,18.6] year[3.1,14.6] | logit_hs vs same    7.2  unit[-13.3,23.6] year[2.3,12.4]
+  ensemble vs H+poly+sq+d5     6.3  unit[-5.9,17.1] year[0.4,12.4] | logit_hs vs same    4.7  unit[-16.6,21.2] year[0.1,9.6]
+  HS_noVdem vs logit_h    1.8  unit[-10.1,13.7] year[-2.9,7.6]
+under way at t: rows 40 events 36 of 274; mean p there 0.40
+
+## h=10 trained as registered, TEST rows regime_t>=2: n=2239 events=238
+best registered base climatology | ensemble skill   17.5  unit[-0.7,33.6] year[10.7,22.5]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(-0.3), 'logit_h': np.float64(-16.7), 'logit_hs': np.float64(13.5), 'boost': np.float64(21.2), 'ensemble': np.float64(17.5), 'poly': np.float64(26.0), 'poly+sq': np.float64(26.1), 'poly+d5': np.float64(26.2), 'poly+dem_yrs': np.float64(26.4), 'H+poly': np.float64(8.8), 'H+poly+sq+d5': np.float64(11.1), 'HS_noVdem': np.float64(-14.9)}
+  ensemble vs poly           -11.5  unit[-34.1,7.1] year[-16.8,-6.2] | logit_hs vs same  -16.8  unit[-51.6,10.6] year[-27.3,-7.5]
+  ensemble vs poly+sq        -11.6  unit[-33.6,6.9] year[-16.9,-6.5] | logit_hs vs same  -17.0  unit[-51.6,10.4] year[-27.3,-7.9]
+  ensemble vs poly+dem_yrs   -12.1  unit[-34.8,7.0] year[-17.7,-6.5] | logit_hs vs same  -17.5  unit[-53.1,10.6] year[-28.5,-7.8]
+  ensemble vs H+poly           9.5  unit[-2.5,20.4] year[3.7,15.8] | logit_hs vs same    5.2  unit[-15.2,22.9] year[0.0,10.9]
+  ensemble vs H+poly+sq+d5     7.2  unit[-5.7,19.0] year[1.2,13.4] | logit_hs vs same    2.8  unit[-18.1,20.7] year[-2.0,8.0]
+  HS_noVdem vs logit_h    1.6  unit[-10.9,13.7] year[-3.9,7.8]
+events: polyarchy t-1 median 0.56; drop to event year median 0.13; share with drop<0.05: 0.15; <0.10: 0.37
+
+## h=10 excluding small-move (<0.05) events (diagnosis): n=2238 events=233
+best registered base unit_rate | ensemble skill   16.1  unit[-1.4,30.9] year[10.6,20.7]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(0.4), 'logit_h': np.float64(-18.1), 'logit_hs': np.float64(13.1), 'boost': np.float64(19.7), 'ensemble': np.float64(16.5), 'poly': np.float64(24.0), 'poly+sq': np.float64(24.2), 'poly+d5': np.float64(24.2), 'poly+dem_yrs': np.float64(24.5), 'H+poly': np.float64(6.0), 'H+poly+sq+d5': np.float64(8.4), 'HS_noVdem': np.float64(-16.3)}
+  ensemble vs poly            -9.9  unit[-31.5,8.7] year[-15.9,-4.5] | logit_hs vs same  -14.3  unit[-47.3,11.4] year[-25.6,-4.1]
+  ensemble vs poly+sq        -10.2  unit[-31.6,8.5] year[-16.2,-5.0] | logit_hs vs same  -14.7  unit[-47.4,11.1] year[-25.9,-4.6]
+  ensemble vs poly+dem_yrs   -10.6  unit[-32.0,8.6] year[-17.0,-4.9] | logit_hs vs same  -15.1  unit[-48.3,11.1] year[-26.8,-4.5]
+  ensemble vs H+poly          11.1  unit[-1.3,23.0] year[5.7,17.0] | logit_hs vs same    7.5  unit[-13.1,25.0] year[1.9,13.2]
+  ensemble vs H+poly+sq+d5     8.9  unit[-4.7,21.4] year[3.3,14.7] | logit_hs vs same    5.1  unit[-16.0,23.3] year[-0.1,10.4]
+  HS_noVdem vs logit_h    1.5  unit[-11.2,13.8] year[-4.5,8.1]
+
+## h=10 REFIT on regime_t>=2: n=2239 events=238
+best registered base unit_rate | ensemble skill   18.0  unit[2.2,32.1] year[13.2,21.9]
+skill vs climatology %: {'climatology': np.float64(0.0), 'unit_rate': np.float64(0.4), 'logit_h': np.float64(-13.5), 'logit_hs': np.float64(14.0), 'boost': np.float64(21.3), 'ensemble': np.float64(18.3), 'poly': np.float64(25.3), 'poly+sq': np.float64(25.5), 'poly+d5': np.float64(25.7), 'poly+dem_yrs': np.float64(25.7), 'H+poly': np.float64(9.4), 'H+poly+sq+d5': np.float64(11.5), 'HS_noVdem': np.float64(-11.3)}
+  ensemble vs poly            -9.4  unit[-29.5,7.1] year[-14.0,-4.6] | logit_hs vs same  -15.2  unit[-48.7,11.2] year[-26.4,-5.5]
+  ensemble vs poly+sq         -9.6  unit[-29.0,7.0] year[-14.1,-5.0] | logit_hs vs same  -15.4  unit[-48.7,10.8] year[-26.4,-5.8]
+  ensemble vs poly+dem_yrs   -10.0  unit[-30.4,6.9] year[-14.9,-5.0] | logit_hs vs same  -15.8  unit[-50.1,10.8] year[-27.2,-5.9]
+  ensemble vs H+poly           9.9  unit[-2.4,20.9] year[4.2,16.4] | logit_hs vs same    5.1  unit[-16.7,23.4] year[-0.2,11.0]
+  ensemble vs H+poly+sq+d5     7.7  unit[-5.5,19.3] year[1.8,14.1] | logit_hs vs same    2.8  unit[-20.1,21.9] year[-2.2,8.1]
+  HS_noVdem vs logit_h    2.0  unit[-10.1,13.8] year[-2.9,7.7]

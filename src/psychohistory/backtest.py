@@ -37,9 +37,10 @@ def rolling(df, features, target, horizon, origins, make_model, unit="unit", tim
         meta = [unit, time]
         m = make_model().fit(train[features], train[target].to_numpy(), train[meta])
         p = np.asarray(m.predict(test[features], test[meta]), float)
-        if p.shape != (len(test),) or not np.isfinite(p).all():
+        if len(p) != len(test) or p.ndim > 2 or not np.isfinite(p).all():
             raise ValueError(f"bad predictions at origin {T}")
-        out.append(test[meta].assign(p=p, y=test[target].to_numpy()))
+        # Distribution forecasts have one row of draws per test row.
+        out.append(test[meta].assign(p=p if p.ndim == 1 else list(p), y=test[target].to_numpy()))
     return pd.concat(out, ignore_index=True)
 
 

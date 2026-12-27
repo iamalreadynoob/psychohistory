@@ -50,3 +50,48 @@ def skill(loss_model, loss_ref, clusters, n_boot=2000, seed=0):
     ok = den > 0
     lo, hi = np.percentile(1 - num[ok] / den[ok], [2.5, 97.5])
     return {"skill": 1 - a.sum() / b.sum(), "lo": lo, "hi": hi}
+
+
+def skill_p(loss_model, loss_ref, clusters, n_boot=20000, seed=0):
+    """One-sided bootstrap p-value for skill <= 0, never exactly zero."""
+    d = np.asarray(loss_ref, float) - np.asarray(loss_model, float)
+    _, idx = np.unique(np.asarray(clusters), return_inverse=True)
+    k = idx.max() + 1
+    s = np.bincount(idx, d, k)
+    w = np.random.default_rng(seed).multinomial(k, np.full(k, 1 / k), n_boot)
+    return ((w @ s <= 0).sum() + 1) / (n_boot + 1)
+
+
+def holm(ps):
+    """Holm-adjusted p-values, in the original order."""
+    ps = np.asarray(ps, float)
+    o = np.argsort(ps)
+    adj = np.maximum.accumulate(ps[o] * (len(ps) - np.arange(len(ps))))
+    out = np.empty(len(ps))
+    out[o] = np.minimum(adj, 1)
+    return out
+
+
+def calibration_slope(p, y, clusters, n_boot=300, seed=0):
+    """Logistic slope of outcome on forecast logit (1 = calibrated) with a cluster-bootstrap interval."""
+    p = np.clip(np.asarray(p, float), 1e-5, 1 - 1e-5)
+    x, y = np.log(p / (1 - p)), np.asarray(y, float)
+    _, idx = np.unique(np.asarray(clusters), return_inverse=True)
+    k = idx.max() + 1
+    X = np.c_[np.ones_like(x), x]
+
+    def fit(w):
+        b = np.array([0.0, 1.0])
+        for _ in range(50):
+            q = 1 / (1 + np.exp(-np.clip(X @ b, -30, 30)))
+            step = np.linalg.solve((X * (w * q * (1 - q))[:, None]).T @ X + 1e-9 * np.eye(2), X.T @ (w * (y - q)))
+            b = b + np.clip(step, -2, 2)
+            if np.abs(step).max() < 1e-8:
+                break
+        return b
+
+    b = fit(np.ones_like(x))
+    r = np.random.default_rng(seed)
+    boots = [fit(r.multinomial(k, np.full(k, 1 / k))[idx].astype(float))[1] for _ in range(n_boot)]
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return {"intercept": b[0], "slope": b[1], "lo": lo, "hi": hi}
