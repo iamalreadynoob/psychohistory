@@ -13,6 +13,11 @@ data the model never saw. Read `docs/CHARTER.md` before any modelling work.
 - `ledger/*.jsonl` is append-only and only written through the Python API.
 - No forecasts about named private individuals. Country-level or larger only.
 
+## State
+- The 2019-2025 holdout was opened for experiment 002 and is now **spent**. No later model can claim it as unseen; only new outcomes count.
+- Next resolution: `breakdown_2026`, once V-Dem v17 is out (spring 2027). Use the `issue-forecast` skill.
+- `panel.read(1)` is the December forecast date, `panel.read(0)` the March one. `live.build` adds provisional 2026 values.
+
 ## Commands
 - `uv run psy fetch | check | ledger`
 - `uv run pytest -q` and `uv run ruff check src tests`

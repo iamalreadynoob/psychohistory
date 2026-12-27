@@ -26,6 +26,7 @@ from psychohistory.sources import ROOT
 OUT = ROOT / "data" / "e002"
 HL = 15
 H, F, D = panel.HISTORY, panel.FEATURES, panel.DEATHS
+DEATHS_COLS = D
 CLASSIC = {
     "coup": ["polyarchy", "polyarchy_sq", "log_imr", "coup_hl10", "coup_since", "coup_region"],
     "onset": ["polyarchy", "polyarchy_sq", "log_imr", "log_pop", "conflict_region", "conflict_since"],

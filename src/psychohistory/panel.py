@@ -42,16 +42,23 @@ def _since(x: np.ndarray, cap=50) -> np.ndarray:
     return out
 
 
-def raw_tables():
-    """Wide year-by-unit tables from the raw sources, plus a report of codes that did not match."""
-    v = load.vdem(["country_id", "country_name", "country_text_id", "COWcode", "year", "v2svindep", "v2x_regime", "e_regionpol_6C", *VDEM])
-    v = v.filter(pl.col("year") >= FIRST - 10).to_pandas().astype({"year": int, "country_id": int}).rename(columns={"country_id": "unit"})
-    ids = v.dropna(subset=["COWcode"]).groupby("COWcode")["unit"].agg(lambda s: sorted(set(s)))
+def code_map() -> dict[int, int]:
+    """COW or Gleditsch-Ward code to V-Dem country_id."""
+    v = load.vdem(["country_id", "COWcode", "year"]).filter(pl.col("year") >= FIRST - 10).to_pandas()
+    ids = v.dropna(subset=["COWcode"]).groupby("COWcode")["country_id"].agg(lambda s: sorted({int(x) for x in s}))
     ids = ids[ids.index > 0]
     if (bad := ids[ids.map(len) > 1]).size:
         raise ValueError(f"one code, several countries: {bad.to_dict()}")
     code = {int(k): x[0] for k, x in ids.items()}
     code[340] = code[345]  # UCDP uses 340 for Serbia after 2006
+    return code
+
+
+def raw_tables():
+    """Wide year-by-unit tables from the raw sources, plus a report of codes that did not match."""
+    v = load.vdem(["country_id", "country_name", "country_text_id", "COWcode", "year", "v2svindep", "v2x_regime", "e_regionpol_6C", *VDEM])
+    v = v.filter(pl.col("year") >= FIRST - 10).to_pandas().astype({"year": int, "country_id": int}).rename(columns={"country_id": "unit"})
+    code = code_map()
     v = v[v.v2svindep == 1]
     units = np.sort(v.unit.unique())
     years = np.arange(FIRST - 10, LAST + 2)
@@ -89,6 +96,7 @@ def build(vdem_lag: int = 1) -> tuple[pd.DataFrame, dict]:
     L = vdem_lag
     t, years, units, names, region, unmatched = raw_tables()
     indep = t["v2svindep"].eq(1)
+    indep.loc[LAST + 1] = indep.loc[LAST]  # V-Dem has no row for the current year yet
     regime = t["v2x_regime"]
     dem = regime.ge(2) & regime.notna()
     fall = (dem.shift(1, fill_value=False) & regime.lt(2)).astype(float)
@@ -145,9 +153,7 @@ def build(vdem_lag: int = 1) -> tuple[pd.DataFrame, dict]:
     out.insert(0, "unit", np.tile(units, len(years)))
     out.insert(2, "name", out.unit.map(names))
     out.insert(3, "region", out.unit.map(region))
-    # A country is a forecast unit in t if independent in t, or in t-1 when V-Dem has no row for t yet.
-    exists = (indep | (indep.shift(1, fill_value=False) & (years == LAST + 1)[:, None])).to_numpy().reshape(-1)
-    out["exists"] = exists
+    out["exists"] = indep.to_numpy().reshape(-1)
     return out[out.time >= FIRST - 1].reset_index(drop=True), unmatched
 
 
