@@ -1,0 +1,4 @@
+n=696 years=[np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)] countries=174 events25=140
+AUC for 25+ deaths: ours 0.983  ViEWS 0.975
+mean abs error of log deaths: ours 0.349  ViEWS 0.764
+ours minus ViEWS: AUC [0.    0.019] | error reduction [0.334 0.495]

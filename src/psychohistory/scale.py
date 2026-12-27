@@ -33,6 +33,8 @@ def law(y, p, ref, time, ks, n_boot=2000, block=1, seed=0) -> dict:
     """Skill by group size against `ref`, with a bootstrap over blocks of consecutive years."""
     y, p, ref = (np.asarray(v, float) for v in (y, p, ref))
     a, b, ks = moments(y - p, time), moments(y - ref, time), np.asarray(ks)
+    if ks.max() > a.n.min():
+        raise ValueError(f"group size {ks.max()} exceeds the {a.n.min()} countries at risk in some year")
     T, r = len(a), np.random.default_rng(seed)
 
     def stats(w):

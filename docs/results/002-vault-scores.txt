@@ -1,0 +1,67 @@
+== claim A, vault; opponent fixed on development data
+       target  h    n  events     primary   opponent  skill%  ctry_lo  ctry_hi   yr_lo  yr_hi     p  vs_clim%  slope  s_lo  s_hi  mean_p  rate  cover90  pit90  holm
+         coup  1 1218      20 ensemble2_r logit_h100   0.528   -0.145    1.549  -0.220  1.163 0.089     3.266  1.221 1.011 1.470   0.010 0.016      NaN    NaN 0.530
+         coup  2 1218      36 ensemble2_r logit_h100   1.312   -0.624    3.592   0.177  2.192 0.094     6.858  1.332 1.015 1.734   0.019 0.030      NaN    NaN 0.530
+         coup  5 1218      65   ensemble2 logit_h100   5.363    1.503    8.519   3.428  6.717 0.004    16.708  1.690 1.186 2.341   0.046 0.053      NaN    NaN 0.041
+         coup 10 1216     114   ensemble2 logit_h100   6.623   -1.881   12.483   4.722  8.363 0.050    26.369  1.130 0.717 1.682   0.085 0.094      NaN    NaN 0.347
+        onset  1  954      11 ensemble2_r logit_h100  -0.119   -9.423    5.669 -12.510  6.071 0.524    14.124  1.528 1.084 2.283   0.020 0.012      NaN    NaN 1.000
+        onset  2  949      21 ensemble2_r logit_h100  -1.465  -15.847    7.327  -6.893  3.434 0.699    19.156  1.442 1.035 2.012   0.036 0.022      NaN    NaN 1.000
+        onset  5  951      52   ensemble2 logit_h100   3.160   -6.798   10.482  -2.886  8.425 0.230    24.536  1.991 1.506 3.078   0.066 0.055      NaN    NaN 0.689
+        onset 10  992     129   ensemble2 logit_h100  10.621    2.256   17.655   8.867 12.339 0.007    26.869  1.784 1.254 2.923   0.111 0.130      NaN    NaN 0.064
+    breakdown  1  638      22 ensemble2_r    logit_h  13.760    6.907   19.315   6.409 19.807 0.001    16.656  1.271 0.979 1.796   0.035 0.034      NaN    NaN 0.007
+    breakdown  2  645      43 ensemble2_r logit_h100  14.655    4.276   23.586   7.543 20.833 0.005    20.944  0.971 0.789 1.297   0.062 0.067      NaN    NaN 0.054
+    breakdown  5  653      87   ensemble2 logit_h100   8.487   -4.762   18.281   2.079 14.345 0.088    24.001  0.902 0.670 1.194   0.085 0.133      NaN    NaN 0.530
+    breakdown 10  649     120   ensemble2 logit_h100  12.970    0.951   23.258   9.802 15.524 0.020    22.659  0.878 0.644 1.322   0.111 0.185      NaN    NaN 0.158
+breakdown_dec  1  645      40 ensemble2_r    logit_h  14.925    0.840   26.300   5.827 22.052 0.019    23.687  0.926 0.729 1.281   0.065 0.062      NaN    NaN   NaN
+breakdown_dec  2  650      59 ensemble2_r    logit_h  12.931   -1.408   24.260   4.666 19.483 0.037    26.801  0.846 0.652 1.143   0.086 0.091      NaN    NaN   NaN
+breakdown_dec  5  653      92   ensemble2 logit_h100   7.280   -8.499   18.122   2.115 12.885 0.141    24.020  0.852 0.649 1.166   0.092 0.141      NaN    NaN   NaN
+breakdown_dec 10  646     124   ensemble2 logit_h100  12.207    0.016   22.003   9.131 15.008 0.022    23.751  0.899 0.654 1.353   0.113 0.192      NaN    NaN   NaN
+       deaths  1 1218     318       blend        own  25.785   20.428   30.683  19.171 31.764 0.000    76.520    NaN   NaN   NaN     NaN   NaN    0.967  0.913 0.001
+       deaths  2 1218     356       blend        own  24.553   18.268   30.612  18.432 28.562 0.000    73.604    NaN   NaN   NaN     NaN   NaN    0.957  0.910 0.001
+       deaths  5 1218     409       blend      mixed  38.105   31.696   45.378  34.978 41.635 0.000    68.639    NaN   NaN   NaN     NaN   NaN    0.953  0.914 0.001
+       deaths 10 1216     442       blend      mixed  30.012   22.491   38.211  27.670 32.528 0.000    54.447    NaN   NaN   NaN     NaN   NaN    0.939  0.898 0.001
+== claim B, vault; opponent fixed on development data
+       target  h    n  events     primary   opponent  skill%  ctry_lo  ctry_hi   yr_lo  yr_hi     p  vs_clim%  slope  s_lo  s_hi  mean_p  rate  cover90  pit90  holm
+         coup  1 1218      20 ensemble2_r    classic  -1.129   -2.059   -0.122  -1.672 -0.327 0.999     3.266  1.221 1.011 1.470   0.010 0.016      NaN    NaN 1.000
+         coup  2 1218      36 ensemble2_r    classic  -2.221   -3.394   -0.532  -3.205 -0.892 0.998     6.858  1.332 1.015 1.734   0.019 0.030      NaN    NaN 1.000
+         coup  5 1218      65   ensemble2    classic  -0.554   -3.122    2.032  -1.572  0.929 0.800    16.708  1.690 1.186 2.341   0.046 0.053      NaN    NaN 1.000
+         coup 10 1216     114   ensemble2    classic  -1.811   -5.991    2.662  -4.102  0.579 0.932    26.369  1.130 0.717 1.682   0.085 0.094      NaN    NaN 1.000
+        onset  1  954      11 ensemble2_r    classic   6.176   -1.214   12.364  -3.948 12.775 0.092    14.124  1.528 1.084 2.283   0.020 0.012      NaN    NaN 0.828
+        onset  2  949      21 ensemble2_r    classic   8.061   -1.352   17.223   3.627 12.459 0.044    19.156  1.442 1.035 2.012   0.036 0.022      NaN    NaN 0.526
+        onset  5  951      52   ensemble2    classic   4.269   -1.328   10.483   2.135  6.399 0.064    24.536  1.991 1.506 3.078   0.066 0.055      NaN    NaN 0.645
+        onset 10  992     129   ensemble2    classic   0.698   -4.906    6.134  -0.772  2.189 0.390    26.869  1.784 1.254 2.923   0.111 0.130      NaN    NaN 1.000
+    breakdown  1  638      22 ensemble2_r       poly   7.334    1.486   11.975  -0.139 14.010 0.024    16.656  1.271 0.979 1.796   0.035 0.034      NaN    NaN 0.315
+    breakdown  2  645      43 ensemble2_r    classic   4.450   -4.118   11.634  -4.052 11.140 0.140    20.944  0.971 0.789 1.297   0.062 0.067      NaN    NaN 0.983
+    breakdown  5  653      87   ensemble2       poly   3.635   -2.287    9.900   1.144  5.880 0.110    24.001  0.902 0.670 1.194   0.085 0.133      NaN    NaN 0.883
+    breakdown 10  649     120   ensemble2    classic  -8.580  -17.693   -0.198 -11.971 -5.575 1.000    22.659  0.878 0.644 1.322   0.111 0.185      NaN    NaN 1.000
+breakdown_dec  1  645      40 ensemble2_r    classic   8.242   -4.003   17.981  -3.231 19.036 0.084    23.687  0.926 0.729 1.281   0.065 0.062      NaN    NaN   NaN
+breakdown_dec  2  650      59 ensemble2_r    classic   7.486   -3.580   17.299  -1.648 15.052 0.077    26.801  0.846 0.652 1.143   0.086 0.091      NaN    NaN   NaN
+breakdown_dec  5  653      92   ensemble2    classic   2.042   -2.616    7.606   0.588  3.798 0.208    24.020  0.852 0.649 1.166   0.092 0.141      NaN    NaN   NaN
+breakdown_dec 10  646     124   ensemble2    classic  -9.383  -18.600   -0.584 -12.184 -6.081 1.000    23.751  0.899 0.654 1.353   0.113 0.192      NaN    NaN   NaN
+       deaths  1 1218     318       blend neighbours   1.586   -0.431    3.519  -0.197  3.665 0.059    76.520    NaN   NaN   NaN     NaN   NaN    0.967  0.913 0.645
+       deaths  2 1218     356       blend neighbours   3.813    1.983    5.479   1.952  5.426 0.000    73.604    NaN   NaN   NaN     NaN   NaN    0.957  0.910 0.001
+       deaths  5 1218     409       blend neighbours   6.222    3.405    9.078   5.045  7.422 0.000    68.639    NaN   NaN   NaN     NaN   NaN    0.953  0.914 0.001
+       deaths 10 1216     442       blend neighbours   9.293    5.392   13.293   8.057 10.570 0.000    54.447    NaN   NaN   NaN     NaN   NaN    0.939  0.898 0.001
+== % improvement over climatology, every model
+       target  h  climatology  unit_rate  logit_h  logit_h100  classic  logit_hs  logit_hs100  boost  ensemble  ensemble2  ensemble_r  ensemble2_r  poly  hist_poly
+         coup  1          0.0        5.4      2.8         2.8      4.3       2.5          3.3    2.8       3.1        3.6         3.0          3.3   NaN        NaN
+         coup  2          0.0       10.2      5.3         5.6      8.9       4.3          6.1    6.3       5.7        7.3         5.8          6.9   NaN        NaN
+         coup  5          0.0       12.0     11.8        12.0     17.2      13.7         15.6   14.7      14.6       16.7         NaN          NaN   NaN        NaN
+         coup 10          0.0        5.9     19.9        21.1     27.7      21.0         23.5   22.8      22.9       26.4         NaN          NaN   NaN        NaN
+        onset  1          0.0        5.3     15.4        14.2      8.5      13.3         14.8   10.7      14.4       12.0        15.2         14.1   NaN        NaN
+        onset  2          0.0        7.1     20.3        20.3     12.1      18.8         20.9   16.6      21.0       18.2        20.6         19.2   NaN        NaN
+        onset  5          0.0       10.6     21.9        22.1     21.2      23.5         24.8   24.4      25.0       24.5         NaN          NaN   NaN        NaN
+        onset 10          0.0        7.4     17.7        18.2     26.4      21.7         25.8   26.4      23.4       26.9         NaN          NaN   NaN        NaN
+    breakdown  1          0.0       -0.2      3.4         2.7     10.6       8.9          6.7   12.9       8.9       10.0        12.2         16.7  10.1        4.7
+    breakdown  2          0.0        0.6      9.2         7.4     17.3      15.5         13.6   16.9      15.1       16.3        18.6         20.9  15.3       10.9
+    breakdown  5          0.0        3.5     19.4        17.0     24.0      21.9         26.0   18.6      23.3       24.0         NaN          NaN  21.1       22.3
+    breakdown 10          0.0        4.1     11.6        11.1     28.8      12.7         19.5   15.3      16.0       22.7         NaN          NaN  25.8       19.8
+breakdown_dec  1          0.0        4.3     10.3         9.8     16.8      19.7         16.7   21.4      18.6       18.7        20.2         23.7  13.7       12.9
+breakdown_dec  2          0.0        4.3     15.9        14.2     20.9      25.7         23.1   21.3      23.1       22.6        26.3         26.8  17.4       18.4
+breakdown_dec  5          0.0        4.4     18.8        18.1     22.4      22.4         27.0   19.0      24.0       24.0         NaN          NaN  19.1       23.0
+breakdown_dec 10          0.0        4.9     14.1        13.1     30.3      16.2         20.7   16.4      18.4       23.8         NaN          NaN  26.9       22.2
+target  h  pooled  own  mixed  last_change  neighbours  forest  forest_d  blend
+deaths  1     0.0 68.4   54.4         75.5        76.1    71.8      76.4   76.5
+deaths  2     0.0 65.0   53.4         71.5        72.6    69.6      73.6   73.6
+deaths  5     0.0 58.2   49.3         64.4        66.6    64.4      68.8   68.6
+deaths 10     0.0 26.6   34.9         49.7        49.8    50.8      55.6   54.4

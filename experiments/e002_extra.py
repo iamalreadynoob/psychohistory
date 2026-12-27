@@ -10,10 +10,10 @@ from psychohistory import panel, scale, views
 
 
 def scale_law(phase):
-    ks = [1, 10, 50, 150]
     for n in ("coup", "onset", "breakdown"):
         for h in (1, 2, 5):
             d = load(phase, n, h)
+            ks = [1, 5, 15, int(d.groupby("time").size().min())]  # the last is every country at risk
             p = "ensemble2_r" if h <= 2 else "ensemble2"
             s = scale.law(d.y, d[p], d.unit_rate, d.time, ks, block=h)
             cells = " ".join(f"{k}:{100 * a:6.1f}[{100 * lo:5.0f},{100 * hi:4.0f}]" for k, a, lo, hi in zip(ks, s["skill"], s["lo"], s["hi"], strict=True))

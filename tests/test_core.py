@@ -167,3 +167,5 @@ def test_scale_law_matches_brute_force_and_detects_shared_shocks():
     assert np.mean(sums) == pytest.approx(scale.mse(7, m2, m11), rel=0.02)
     assert m11 == pytest.approx(0.25, abs=0.12)
     assert abs(scale.pooled(scale.moments(r.normal(size=T * n), time))[1]) < 0.02
+    with pytest.raises(ValueError, match="exceeds"):
+        scale.law(np.zeros(T * n), e, 2 * e, time, [n + 1])
