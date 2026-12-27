@@ -1,0 +1,93 @@
+{
+  "coups": {
+    "bytes": 23737,
+    "file": "coups.csv",
+    "retrieved": "2026-12-27",
+    "sha256": "cb41293d2462904f34f8ade02439a6cc17f3ea5ca56b0152adf644606d45c1e2",
+    "url": "https://datahub.io/core/coups/_r/-/data/coups.csv"
+  },
+  "cow_inter": {
+    "bytes": 31698,
+    "file": "cow_inter.csv",
+    "retrieved": "2026-12-27",
+    "sha256": "2535e30b145141c331a07d12d91e498ad8bdd3db32ba8d3bd88c4fda54817731",
+    "url": "https://correlatesofwar.org/wp-content/uploads/Inter-StateWarData_v4.0.csv"
+  },
+  "cow_intra": {
+    "bytes": 54987,
+    "file": "cow_intra.csv",
+    "retrieved": "2026-12-27",
+    "sha256": "f699298571bd300b3cec5fd873e5fdbfe9b536a3704b0207edf0fc9414d4d963",
+    "url": "https://correlatesofwar.org/wp-content/uploads/Intra-StateWarData_v4.1.csv"
+  },
+  "ert": {
+    "bytes": 160340,
+    "file": "ert.rda",
+    "retrieved": "2026-12-27",
+    "sha256": "8ffa3028b5df87168ca9fd040ea44f376cafe5d6ec9e705a62edea18f8f7790e",
+    "url": "https://raw.githubusercontent.com/vdeminstitute/ERT/master/data/episodes.rda"
+  },
+  "maddison": {
+    "bytes": 4903804,
+    "file": "maddison2023.xlsx",
+    "retrieved": "2026-12-27",
+    "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "url": "https://dataverse.nl/api/access/datafile/421302"
+  },
+  "ucdp_acd": {
+    "bytes": 45955,
+    "file": "acd261.zip",
+    "retrieved": "2026-12-27",
+    "sha256": "5f951743222964674a446e32a5a871077b29bd13349588d85fc59953d89c878a",
+    "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip"
+  },
+  "ucdp_candidate_nov": {
+    "bytes": 1726648,
+    "file": "cand_26_11.csv",
+    "retrieved": "2026-12-27",
+    "sha256": "fb4ec92dc52f051eba663e5ca859feb33dc528166ec304ae88ea5041897e955b",
+    "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_11.csv"
+  },
+  "ucdp_candidate_oct": {
+    "bytes": 1963135,
+    "file": "cand_26_10.csv",
+    "retrieved": "2026-12-27",
+    "sha256": "4f985429c1c16cc06e9246f61a3c3e2950b6a5549c59d93813cd6b8723fbc7e0",
+    "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv"
+  },
+  "ucdp_candidate_q3": {
+    "bytes": 13065779,
+    "file": "cand_26_01_09.csv",
+    "retrieved": "2026-12-27",
+    "sha256": "134da9b3df08b65266802c4b662e572f396c70c92ab62297319be657540bcede",
+    "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv"
+  },
+  "ucdp_cy": {
+    "bytes": 167144,
+    "file": "cy261.zip",
+    "retrieved": "2026-12-27",
+    "sha256": "66910888f5653af42776d2debc1d72fe527559e7f7fc82e69b7c8771467f2d34",
+    "url": "https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip"
+  },
+  "ucdp_ged": {
+    "bytes": 39122522,
+    "file": "ged261.zip",
+    "retrieved": "2026-12-27",
+    "sha256": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
+    "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+  },
+  "vdem": {
+    "bytes": 33878255,
+    "file": "vdem.RData",
+    "retrieved": "2026-12-27",
+    "sha256": "39b412d39a061c18f20c98e4ad4d6355b05a0441df31be4ee9aec420dc3d95ea",
+    "url": "https://raw.githubusercontent.com/vdeminstitute/vdemdata/master/data/vdem.RData"
+  },
+  "wpp": {
+    "bytes": 16557272,
+    "file": "wpp2024.csv.gz",
+    "retrieved": "2026-12-27",
+    "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+    "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz"
+  }
+}
