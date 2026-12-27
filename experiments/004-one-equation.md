@@ -56,3 +56,18 @@ Development: outcomes to 2018, origins from 2000. All choices are made there.
 2019-2025 is **spent** for coup, onset, breakdown and war (experiment 002), so results there are supporting evidence only.
 It is **unseen** in this project for violence, displacement and economy, which are reported separately. I know that a pandemic
 hit the economy in 2020, and the design of the Mule term may reflect that. One opening, logged.
+## FROZEN CHOICES (made on development data, before opening the holdout)
+- **Primary ("seldon")**: mean logit of the equation (5 shared factors, ridge 0.01) and the stacked trees. The equation alone is reported too.
+- Dropped: the neural equation, which did not beat the plain one (33.4 against 33.8 on tuning years).
+- Tried: 13 factor/ridge settings, 2 neural settings, 1 tree setting, 3 further averages.
+- Deviation: a cell also needs events in at least 5 countries. One of 80 cells (war, 10,000+ deaths, 1 year) had 4, and made the
+  country bootstrap meaningless. Without the rule the by-country interval against specialists is [-6.5, 5.1].
+- Deviation: the population exponent was first coded as positive only; it is now free.
+- Mule spreads are fitted on development forecasts at h = 1.
+
+Development results: relative skill 34.7 (equation 33.1, specialists 31.0, country rates 16.4); seldon minus specialists 3.7,
+[2.5, 5.2] by country and [2.8, 4.7] by year. Slopes miss 1 for economy (0.73), displacement (0.87), onset (1.35) and war (1.13), so
+claim 3 is expected to hold for the pooled bands but not for every event.
+
+---
+

@@ -1,0 +1,9 @@
+coup          world 0.20 region 0.30 | 90% range covers 94% of years (without Mule 94%) | misses 2007: 0 vs 3 [1,6]
+onset         world 0.00 region 0.00 | 90% range covers 94% of years (without Mule 94%) | misses 2016: 6 vs 2 [0,5]
+breakdown     world 0.30 region 0.00 | 90% range covers 89% of years (without Mule 89%) | misses 2001: 5 vs 2 [0,4], 2013: 6 vs 2 [0,4]
+war           world 0.30 region 0.00 | 90% range covers 83% of years (without Mule 78%) | misses 2008: 29 vs 21 [14,28], 2014: 31 vs 24 [17,30], 2015: 34 vs 26 [19,32]
+violence      world 0.20 region 0.00 | 90% range covers 89% of years (without Mule 89%) | misses 2004: 33 vs 25 [18,31], 2015: 35 vs 26 [21,31]
+displacement  world 0.50 region 0.50 | 90% range covers 89% of years (without Mule 44%) | misses 2006: 22 vs 9 [2,17], 2015: 31 vs 14 [5,24]
+economy       world 0.80 region 0.65 | 90% range covers 94% of years (without Mule 83%) | misses 2009: 34 vs 3 [0,6]
+all: with 90.5%  without 81.7%  n=126
+timeout 200 .venv/bin/python experiments/e004_claims.py mule dev  55.61s user 2.82s system 584% cpu 9.992 total
