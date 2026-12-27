@@ -39,6 +39,8 @@ SOURCES: dict[str, Source] = {
     "coups": Source("https://datahub.io/core/coups/_r/-/data/coups.csv", "coups.csv", "Powell-Thyne coups 1950-2026 (mirror)", 1),
     "maddison": Source("https://dataverse.nl/api/access/datafile/421302", "maddison2023.xlsx", "GDP per capita and population, long run", 24),
     "wpp": Source("https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz", "wpp2024.csv.gz", "UN demography 1950-2100", 24),
+    "unhcr": Source("https://api.unhcr.org/population/v1/population/?limit=10000&yearFrom=1951&yearTo=2025&coo_all=true", "unhcr.json", "displaced people by origin 1951-2025", 6),
+    "wb_gdp": Source("https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000", "wb_gdp.json", "GDP per person, constant US$ 1960-2025", 6),
     "cow_inter": Source(f"{COW}/Inter-StateWarData_v4.0.csv", "cow_inter.csv", "interstate wars 1816-2007", 24),
     "cow_intra": Source(f"{COW}/Intra-StateWarData_v4.1.csv", "cow_intra.csv", "civil wars 1816-2007", 24),
 }

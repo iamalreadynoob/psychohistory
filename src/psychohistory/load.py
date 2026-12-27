@@ -1,6 +1,7 @@
 """Raw readers: one tidy frame per source, no feature engineering."""
 from __future__ import annotations
 
+import json
 import zipfile
 from io import BytesIO
 
@@ -47,7 +48,27 @@ def vdem(columns: list[str] | None = None) -> pl.DataFrame:
     return pl.read_parquet(cache, columns=columns)
 
 
+def unhcr() -> pd.DataFrame:
+    d = json.loads(_path("unhcr").read_text())
+    if d["maxPages"] != 1:
+        raise ValueError("UNHCR file is only the first page")
+    d = pd.DataFrame(d["items"])[["year", "coo_iso", "coo_name", "refugees", "asylum_seekers", "idps"]]
+    num = ["refugees", "asylum_seekers", "idps"]
+    d[num] = d[num].apply(pd.to_numeric, errors="coerce").fillna(0)
+    return d
+
+
+def wb_gdp() -> pd.DataFrame:
+    head, items = json.loads(_path("wb_gdp").read_text())
+    if head["pages"] != 1:
+        raise ValueError("World Bank file is only the first page")
+    d = pd.DataFrame({"iso": x["countryiso3code"], "year": int(x["date"]), "gdppc": x["value"]} for x in items)
+    return d.dropna()
+
+
 READERS = {
+    "unhcr": unhcr,
+    "wb_gdp": wb_gdp,
     "ucdp_ged": lambda: _zip_csv("ucdp_ged"),
     "ucdp_acd": lambda: _zip_csv("ucdp_acd"),
     "ucdp_cy": lambda: _zip_csv("ucdp_cy"),
